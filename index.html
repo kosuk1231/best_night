@@ -207,7 +207,7 @@ function img(id, w, cls){ return `<img ${cls?`class="${cls}"`:''} src="${IMG(id,
 // 1차 : fetch, 막히면 2차 : 스크립트 태그 방식(JSONP) — 브라우저 확장 프로그램·보안 설정이 fetch 를 막아도 동작
 let VIA = 'proxy';   // proxy → fetch → jsonp 순서로 시도
 function qs_(fn, args){
-  if (fn === 'apiJudge') return `fn=judge&c=${encodeURIComponent(args[0])}`;
+  if (fn === 'apiJudge') return `fn=judge&code=${encodeURIComponent(args[0])}`;
   if (fn === 'apiAdmin') return `fn=admin&k=${encodeURIComponent(args[0])}`;
   return `fn=vote&code=${encodeURIComponent(args[0])}&ids=${encodeURIComponent(args[1].join(','))}`;
 }
@@ -260,9 +260,9 @@ async function call(fn, ...args){
 // 연결 실패 때 담당자용 진단 정보 (어떤 주소로 접속했는지, 그 주소를 직접 열어 보는 링크)
 function diag(e){
   if (!/연결 거부|올바르지 않습니다|다른 화면을 돌려주었습니다|중계 서버/.test(e.message)) return '';
-  const t = API_OK ? `${API}?fn=judge&c=TEST0` : '';
+  const t = API_OK ? `${API}?fn=judge&code=TEST0` : '';
   return `<details class="diag"><summary>담당자용 진단 정보</summary>
-    <div>화면 버전 : photogenic v5 (2026-12-02) · 연결 방식 ${VIA}</div>
+    <div>화면 버전 : photogenic v6 (2026-12-02) · 연결 방식 ${VIA}</div>
     <div>사용 중인 API 주소 : <code>${esc(API || '(비어 있음)')}</code></div>
     ${t ? `<div><a href="${esc(t)}" target="_blank" rel="noopener">▶ 이 주소로 연결 시험 (새 탭)</a></div>
     <div class="dim">새 탭에 <code>{"ok":false,"error":"심사위원 링크가 올바르지 않습니다…"}</code> 같은 글자가 나와야 정상입니다. 구글 로그인 화면이나 "현재 파일을 열 수 없습니다"가 나오면 이 배포가 외부에 열려 있지 않습니다. 구글에 여러 계정으로 로그인된 브라우저라면 시크릿 창에서 이 링크를 여세요.</div>` : ''}
