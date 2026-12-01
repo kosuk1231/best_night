@@ -27,6 +27,7 @@ h1{font-size:24px;line-height:1.35;margin:8px 0 6px}
 .pill{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
 .pill.gold{border-color:rgba(215,177,99,.5);color:var(--gold-lt)}
 .msg{padding:28px 20px;text-align:center;color:var(--dim);line-height:1.8;border:1px solid var(--line);border-radius:16px;background:var(--bg2);margin-top:20px}
+.diag{margin-top:16px;text-align:left;font-size:14px;line-height:1.7;color:var(--dim)}.diag summary{cursor:pointer;text-align:center;color:var(--gold,#d9b26a)}.diag div{margin-top:6px;word-break:break-all}.diag code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;color:var(--ink)}.diag a{color:var(--gold,#d9b26a)}
 .msg b{color:var(--ink);font-size:18px;display:block;margin-bottom:6px}
 
 /* 후보 격자 */
@@ -225,6 +226,18 @@ async function call(fn, ...args){
   return j.data;
 }
 
+// 연결 실패 때 담당자용 진단 정보 (어떤 주소로 접속했는지, 그 주소를 직접 열어 보는 링크)
+function diag(e){
+  if (!/연결 거부|올바르지 않습니다/.test(e.message)) return '';
+  const t = API_OK ? `${API}?fn=judge&c=TEST0` : '';
+  return `<details class="diag"><summary>담당자용 진단 정보</summary>
+    <div>화면 버전 : photogenic v3 (2026-12-02)</div>
+    <div>사용 중인 API 주소 : <code>${esc(API || '(비어 있음)')}</code></div>
+    ${t ? `<div><a href="${esc(t)}" target="_blank" rel="noopener">▶ 이 주소로 연결 시험 (새 탭)</a></div>
+    <div class="dim">새 탭에 <code>{"ok":false,"error":"심사위원 링크가 올바르지 않습니다…"}</code> 같은 글자가 나와야 정상입니다. 구글 로그인 화면이나 "현재 파일을 열 수 없습니다"가 나오면 이 배포가 외부에 열려 있지 않습니다. 구글에 여러 계정으로 로그인된 브라우저라면 시크릿 창에서 이 링크를 여세요.</div>` : ''}
+  </details>`;
+}
+
 /* ===================== 심사 ===================== */
 let J = null, picks = [null, null, null], cur = 0;
 async function judgeInit(){
@@ -232,7 +245,7 @@ async function judgeInit(){
   if (!BOOT.code){ $('jBody').innerHTML = `<div class="msg"><b>개인 링크로 들어와 주세요</b>문자나 카카오톡으로 받으신 심사위원 개인 링크를 눌러 주세요.</div>`; return; }
   $('jBody').innerHTML = `<div class="msg">후보 사진을 불러오는 중입니다…</div>`;
   try { J = await call('apiJudge', BOOT.code); }
-  catch(e){ $('jBody').innerHTML = `<div class="msg"><b>들어갈 수 없습니다</b>${esc(e.message)}</div>`; return; }
+  catch(e){ $('jBody').innerHTML = `<div class="msg"><b>들어갈 수 없습니다</b>${esc(e.message)}${diag(e)}</div>`; return; }
   $('jWho').textContent = J.name + ' 위원님';
   $('jCount').textContent = `후보 ${J.photos.length}장`;
   $('jDead').textContent = J.deadline ? `마감 ${J.deadline}` : '마감 시각 미정';
@@ -331,7 +344,7 @@ async function adminInit(){
       $('aJudges').innerHTML = t.judges.map(j => `<li class="${j.at ? 'ok' : ''}">${esc(j.name)}<span>${j.at ? '✓ ' + esc(j.at) : '대기'}</span></li>`).join('');
       $('aTime').textContent = '갱신 ' + new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
       $('aLinks').innerHTML = `발표 화면 : <a href="${BOOT.url}?v=stage&k=${encodeURIComponent(BOOT.key)}" target="_blank">${esc(BOOT.url)}?v=stage&k=…</a> (관리자 전용 · 공유하지 마세요)`;
-    } catch(e){ document.querySelector('#admin .wrap').innerHTML = `<div class="msg"><b>열 수 없습니다</b>${esc(e.message)}</div>`; clearInterval(timer); }
+    } catch(e){ document.querySelector('#admin .wrap').innerHTML = `<div class="msg"><b>열 수 없습니다</b>${esc(e.message)}${diag(e)}</div>`; clearInterval(timer); }
   };
   await tick();
   const timer = setInterval(tick, 10000);
