@@ -185,8 +185,11 @@ td img{width:72px;height:48px;object-fit:cover;border-radius:6px;display:block}
 
 <script>
 /* ★ 구글 시트 메뉴 「② 심사위원 링크 만들기」에 나오는 API 주소(…/exec)를 따옴표 안에 붙여 넣으세요 */
-const API_URL = 'https://script.google.com/a/sasw.or.kr/macros/s/AKfycbwmqozNx4rbqG7K9jK1NYnretqWn3s8HY7s-m89ltNIC092pB8/exec';
+const API_URL = '';
 
+// 붙여 넣은 주소 다듬기 : 앞뒤 공백, 여러 계정 로그인 때 붙는 /u/1/ 같은 부분 제거
+const API = String(API_URL || '').trim().replace(/\/macros\/u\/\d+\/s\//, '/macros/s/').replace(/\?.*$/, '');
+const API_OK = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API);
 const Q = new URLSearchParams(location.search);
 const BOOT = { view: Q.get('v') || 'judge', code: Q.get('c') || '', key: Q.get('k') || '', url: location.origin + location.pathname };
 const $ = id => document.getElementById(id);
@@ -198,16 +201,20 @@ function img(id, w, cls){ return `<img ${cls?`class="${cls}"`:''} src="${IMG(id,
 // 구글 시트(Apps Script)와 데이터 주고받기 — 화면은 이 페이지, 데이터만 구글
 async function call(fn, ...args){
   if (window.__API) return window.__API(fn, ...args);            // 미리보기용
-  if (!API_URL) throw new Error('관리자 설정이 아직 끝나지 않았습니다. (index.html 의 API 주소가 비어 있음)');
+  if (!API) throw new Error('관리자 설정이 아직 끝나지 않았습니다. (index.html 의 API 주소가 비어 있음)');
+  if (!API_OK) throw new Error('관리자 설정 오류 : index.html 의 API 주소가 올바르지 않습니다. https://script.google.com/macros/s/…/exec 형태여야 합니다. (/dev 로 끝나는 주소는 쓸 수 없습니다)');
   let r;
   try {
     if (fn === 'apiVote') {
-      r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: 'vote', code: args[0], ids: args[1] }) });
+      r = await fetch(API, { method: 'POST', body: JSON.stringify({ fn: 'vote', code: args[0], ids: args[1] }) });
     } else {
       const q = fn === 'apiJudge' ? `fn=judge&c=${encodeURIComponent(args[0])}` : `fn=admin&k=${encodeURIComponent(args[0])}`;
-      r = await fetch(`${API_URL}?${q}&t=${Date.now()}`);
+      r = await fetch(`${API}?${q}&t=${Date.now()}`);
     }
-  } catch (e) { throw new Error('인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); }
+  } catch (e) {
+    if (navigator.onLine === false) throw new Error('인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+    throw new Error('심사 서버(구글 시트)에 연결하지 못했습니다. 잠시 후 다시 시도해 주시고, 계속되면 담당자에게 알려 주세요. [연결 거부]');
+  }
   const j = await r.json().catch(() => null);
   if (!j) throw new Error(`서버 응답을 읽지 못했습니다. (응답 ${r.status}) 잠시 후 다시 시도해 주세요.`);
   if (!j.ok) throw new Error(j.error || '요청을 처리하지 못했습니다.');
