@@ -205,7 +205,7 @@ const IMG2 = (id, w) => `https://lh3.googleusercontent.com/d/${encodeURIComponen
 function img(id, w, cls){ return `<img ${cls?`class="${cls}"`:''} src="${IMG(id,w)}" loading="lazy" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${window.__IMG ? IMG(id,w) : IMG2(id,w)}'}">`; }
 // 구글 시트(Apps Script)와 데이터 주고받기 — 화면은 이 페이지, 데이터만 구글
 // 1차 : fetch, 막히면 2차 : 스크립트 태그 방식(JSONP) — 브라우저 확장 프로그램·보안 설정이 fetch 를 막아도 동작
-let VIA = 'fetch';
+let VIA = 'proxy';   // proxy → fetch → jsonp 순서로 시도
 function qs_(fn, args){
   if (fn === 'apiJudge') return `fn=judge&c=${encodeURIComponent(args[0])}`;
   if (fn === 'apiAdmin') return `fn=admin&k=${encodeURIComponent(args[0])}`;
@@ -229,7 +229,18 @@ async function call(fn, ...args){
   if (!API_OK) throw new Error('관리자 설정 오류 : index.html 의 API 주소가 올바르지 않습니다. https://script.google.com/macros/s/…/exec 형태여야 합니다. (/dev 로 끝나는 주소는 쓸 수 없습니다)');
   if (navigator.onLine === false) throw new Error('인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
   let j = null;
-  if (VIA === 'fetch') {
+  // 1) 같은 사이트의 중계 함수(/api/pg) — 브라우저 보안·확장 프로그램 영향 없음
+  if (VIA === 'proxy') {
+    try {
+      const u = `/api/pg?api=${encodeURIComponent(API)}`;
+      const r = fn === 'apiVote'
+        ? await fetch(u, { method: 'POST', body: JSON.stringify({ fn: 'vote', code: args[0], ids: args[1] }) })
+        : await fetch(`${u}&${qs_(fn, args)}&t=${Date.now()}`);
+      j = await r.json().catch(() => null);
+    } catch (e) { j = null; }
+    if (!j) VIA = 'fetch';          // 중계 함수가 없는 곳(미리보기 등)이면 다음 방법으로
+  }
+  if (!j && VIA === 'fetch') {
     try {
       const r = fn === 'apiVote'
         ? await fetch(API, { method: 'POST', body: JSON.stringify({ fn: 'vote', code: args[0], ids: args[1] }) })
@@ -248,10 +259,10 @@ async function call(fn, ...args){
 
 // 연결 실패 때 담당자용 진단 정보 (어떤 주소로 접속했는지, 그 주소를 직접 열어 보는 링크)
 function diag(e){
-  if (!/연결 거부|올바르지 않습니다/.test(e.message)) return '';
+  if (!/연결 거부|올바르지 않습니다|다른 화면을 돌려주었습니다|중계 서버/.test(e.message)) return '';
   const t = API_OK ? `${API}?fn=judge&c=TEST0` : '';
   return `<details class="diag"><summary>담당자용 진단 정보</summary>
-    <div>화면 버전 : photogenic v4 (2026-12-02) · 연결 방식 ${VIA}</div>
+    <div>화면 버전 : photogenic v5 (2026-12-02) · 연결 방식 ${VIA}</div>
     <div>사용 중인 API 주소 : <code>${esc(API || '(비어 있음)')}</code></div>
     ${t ? `<div><a href="${esc(t)}" target="_blank" rel="noopener">▶ 이 주소로 연결 시험 (새 탭)</a></div>
     <div class="dim">새 탭에 <code>{"ok":false,"error":"심사위원 링크가 올바르지 않습니다…"}</code> 같은 글자가 나와야 정상입니다. 구글 로그인 화면이나 "현재 파일을 열 수 없습니다"가 나오면 이 배포가 외부에 열려 있지 않습니다. 구글에 여러 계정으로 로그인된 브라우저라면 시크릿 창에서 이 링크를 여세요.</div>` : ''}
