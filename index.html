@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>2026 서울사회복지사의 밤 · 포토제닉 심사</title>
+<title>2026 서울사회복지사의 밤 · 베스트 드레서 심사</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -32,8 +32,8 @@ h1{font-size:24px;line-height:1.35;margin:8px 0 6px}
 
 /* 후보 격자 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.ph{position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:2px solid transparent;aspect-ratio:3/2}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:relative;border-radius:14px;overflow:hidden;background:#06100d;border:2px solid transparent;aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}  /* 세로·가로 사진 모두 잘리지 않게 */
 .ph .no{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);color:#fff;font-weight:800;font-size:14px;border-radius:8px;padding:3px 9px}
 .ph .rk{position:absolute;right:8px;top:8px;background:var(--gold);color:#2b1f00;font-weight:800;font-size:14px;border-radius:999px;padding:4px 11px;display:none}
 .ph.sel{border-color:var(--gold)}
@@ -47,7 +47,7 @@ h1{font-size:24px;line-height:1.35;margin:8px 0 6px}
 .slot{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:6px 8px;height:54px}
 .slot.on{border-style:solid;border-color:rgba(215,177,99,.6)}
 .slot i{font-style:normal;font-weight:800;font-size:13px;color:var(--gold);white-space:nowrap}
-.slot img{width:52px;height:38px;object-fit:cover;border-radius:6px;flex:none}
+.slot img{width:38px;height:48px;object-fit:contain;background:#06100d;border-radius:6px;flex:none}
 .slot span{font-size:13px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot.on span{color:var(--ink);font-weight:700}
 .go{background:var(--gold);color:#2b1f00;font-weight:800;font-size:16px;padding:0 22px;height:54px;border-radius:12px;white-space:nowrap}
@@ -70,7 +70,7 @@ h1{font-size:24px;line-height:1.35;margin:8px 0 6px}
 /* 완료 */
 .done-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .done-list figure{background:var(--card);border-radius:14px;overflow:hidden}
-.done-list img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.done-list img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#06100d;display:block}
 .done-list figcaption{padding:8px 10px;font-size:14px}
 .done-list figcaption b{color:var(--gold)}
 .btn2{background:transparent;color:var(--ink);border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-weight:700}
@@ -87,7 +87,7 @@ h1{font-size:24px;line-height:1.35;margin:8px 0 6px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
 th{color:var(--dim);font-weight:600;font-size:12.5px}
-td img{width:72px;height:48px;object-fit:cover;border-radius:6px;display:block}
+td img{width:52px;height:64px;object-fit:contain;background:#06100d;border-radius:6px;display:block}
 .tie{font-size:11.5px;color:#2b1f00;background:var(--gold);border-radius:999px;padding:2px 7px;margin-left:4px}
 .jl li{list-style:none;display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line2);font-size:14px}
 .jl li span{color:var(--faint)}
@@ -106,7 +106,7 @@ td img{width:72px;height:48px;object-fit:cover;border-radius:6px;display:block}
 .stage .drum{font-size:clamp(40px,7vw,110px);font-weight:900;color:#fff;animation:pulse 1s ease-in-out infinite}
 .stage .row{display:flex;gap:2vw;align-items:flex-end;justify-content:center;margin-top:3vh}
 .stage .row figure{display:flex;flex-direction:column;align-items:center}
-.stage .row img{border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);object-fit:cover}
+.stage .row img{border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:block}
 .stage .row figcaption{margin-top:10px;font-weight:800;color:var(--gold);font-size:clamp(16px,2vw,30px)}
 .stage .hint{position:fixed;bottom:16px;left:0;right:0;font-size:13px;color:rgba(255,255,255,.28)}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
@@ -116,7 +116,7 @@ td img{width:72px;height:48px;object-fit:cover;border-radius:6px;display:block}
   h1{font-size:21px}
   .grid{grid-template-columns:repeat(2,1fr);gap:8px}
   .slot{padding:5px 6px;gap:5px}
-  .slot img{width:34px;height:26px}
+  .slot img{width:26px;height:34px}
   .slot span{display:none}
   .slot.on span{display:none}
   .go{padding:0 16px;font-size:15px}
@@ -132,7 +132,7 @@ td img{width:72px;height:48px;object-fit:cover;border-radius:6px;display:block}
 <div id="judge" class="hide">
   <div class="wrap">
     <div class="top"><span class="brand">2026 서울사회복지사의 밤</span><span class="who" id="jWho"></span></div>
-    <h1>포토제닉 심사</h1>
+    <h1>베스트 드레서 심사</h1>
     <p class="lead">후보 사진을 눌러 크게 보고, <b>1위·2위·3위</b>를 한 장씩 골라 주세요. 1위 3점, 2위 2점, 3위 1점으로 합산합니다.</p>
     <div class="meta"><span class="pill gold" id="jCount"></span><span class="pill" id="jDead"></span></div>
     <div id="jBody"></div>
@@ -164,7 +164,7 @@ td img{width:72px;height:48px;object-fit:cover;border-radius:6px;display:block}
 <!-- 집계 -->
 <div id="admin" class="hide">
   <div class="wrap">
-    <div class="top"><span class="brand">2026 서울사회복지사의 밤 · 포토제닉</span><span class="who" id="aTime"></span></div>
+    <div class="top"><span class="brand">2026 서울사회복지사의 밤 · 베스트 드레서</span><span class="who" id="aTime"></span></div>
     <h1>심사 집계 <span style="font-size:14px;color:var(--faint);font-weight:500">10초마다 자동 새로고침</span></h1>
     <div class="stat">
       <div><i>제출</i><b id="aSub">-</b></div>
@@ -262,7 +262,7 @@ function diag(e){
   if (!/연결 거부|올바르지 않습니다|다른 화면을 돌려주었습니다|중계 서버/.test(e.message)) return '';
   const t = API_OK ? `${API}?fn=judge&code=TEST0` : '';
   return `<details class="diag"><summary>담당자용 진단 정보</summary>
-    <div>화면 버전 : photogenic v6 (2026-12-02) · 연결 방식 ${VIA}</div>
+    <div>화면 버전 : v8 베스트 드레서 (2026-12-03) · 연결 방식 ${VIA}</div>
     <div>사용 중인 API 주소 : <code>${esc(API || '(비어 있음)')}</code></div>
     ${t ? `<div><a href="${esc(t)}" target="_blank" rel="noopener">▶ 이 주소로 연결 시험 (새 탭)</a></div>
     <div class="dim">새 탭에 <code>{"ok":false,"error":"심사위원 링크가 올바르지 않습니다…"}</code> 같은 글자가 나와야 정상입니다. 구글 로그인 화면이나 "현재 파일을 열 수 없습니다"가 나오면 이 배포가 외부에 열려 있지 않습니다. 구글에 여러 계정으로 로그인된 브라우저라면 시크릿 창에서 이 링크를 여세요.</div>` : ''}
@@ -406,20 +406,20 @@ function drawStage(){
   const s = S.seq[step], st = $('stage');
   const hint = `<div class="hint">클릭 · 스페이스 · → 다음　|　← 이전　|　전체 화면은 F11</div>`;
   if (s.t === 'cover'){
-    st.innerHTML = `<div class="eyebrow">2026 서울사회복지사의 밤</div><div class="ttl">포토제닉</div><div class="sub">참여위원회 ${S.submitted}명 심사 · 후보 ${S.photoCount}장</div>${hint}`;
+    st.innerHTML = `<div class="eyebrow">2026 서울사회복지사의 밤</div><div class="ttl">베스트 드레서</div><div class="sub">참여위원회 ${S.submitted}명 심사 · 후보 ${S.photoCount}장</div>${hint}`;
   } else if (s.t === 'drum'){
     st.innerHTML = `<div class="rank">${s.r}위</div><div class="drum">두구두구…</div>${hint}`;
   } else if (s.t === 'show'){
     const ws = winners(s.r);
     if (!ws.length){ st.innerHTML = `<div class="rank">${s.r}위</div><div class="sub">해당 순위 없음 (동점으로 위 순위에 포함)</div>${hint}`; return; }
-    st.innerHTML = `<div class="rank">포토제닉 ${s.r}위${ws.length > 1 ? ' (공동)' : ''}</div>
+    st.innerHTML = `<div class="rank">베스트 드레서 ${s.r}위${ws.length > 1 ? ' (공동)' : ''}</div>
       <div class="row" style="margin-top:0">${ws.map(p => `<figure><img class="big" style="max-width:${ws.length>1?38:78}vw" src="${IMG(p.id, 2000)}" alt=""><figcaption>${p.no}번 사진</figcaption></figure>`).join('')}</div>${hint}`;
   } else {
     const n = Math.min(S.awards, S.ranking.length);
     let top = S.ranking.filter(p => p.rank <= n);
     if (top.length === 3) top = [top[1], top[0], top[2]];   // 시상대 모양 : 2위 · 1위 · 3위
-    st.innerHTML = `<div class="eyebrow">2026 서울사회복지사의 밤</div><div class="ttl" style="font-size:clamp(28px,4vw,60px)">포토제닉 수상</div>
-      <div class="row">${top.map(p => `<figure><img src="${IMG(p.id, 1000)}" style="width:${p.rank===1?30:22}vw;height:${p.rank===1?20:14.6}vw" alt=""><figcaption>${p.rank}위</figcaption></figure>`).join('')}</div>${hint}`;
+    st.innerHTML = `<div class="eyebrow">2026 서울사회복지사의 밤</div><div class="ttl" style="font-size:clamp(28px,4vw,60px)">베스트 드레서 수상</div>
+      <div class="row">${top.map(p => `<figure><img src="${IMG(p.id, 1000)}" style="max-width:${p.rank===1?30:22}vw;max-height:${p.rank===1?48:36}vh" alt=""><figcaption>${p.rank}위</figcaption></figure>`).join('')}</div>${hint}`;
   }
 }
 
